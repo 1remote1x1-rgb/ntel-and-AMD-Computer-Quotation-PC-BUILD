@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activity 3 (Intel and AMD Computer Quotation) Thurs | ₱35,000 Budget</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+body { 
+  background-image: url('intelback.jpg'); 
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; 
+  background-repeat: no-repeat;
+  color:#222; 
+}
+header { background:#0a1a2f; color:white; padding:20px; text-align:center; }
+header h1 { font-size:26px; }
+header p { color:#ffcc00; margin-top:5px; }
+.tabs { display:flex; justify-content:center; gap:10px; margin:20px 0; }
+.tabs button { padding:12px 25px; border:none; border-radius:20px; cursor:pointer; font-weight:bold; font-size:16px; }
+.tabs button.active { background:#007bff; color:white; }
+.tabs button:not(.active) { background:white; }
+.container { max-width:900px; margin:auto; padding:0 15px 40px; }
+.build-title { background:white; padding:20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; }
+.build-title h2 { font-size:20px; }
+.build-title .total { font-size:22px; font-weight:bold; color:#007bff; }
+.build-title small { color:green; }
+.part { background:white; display:flex; gap:15px; padding:15px; margin-bottom:10px; border-radius:10px; cursor:pointer; border:2px solid transparent; }
+.part:hover { border-color:#007bff; }
+.part img { 
+  width:90px; 
+  height:90px; 
+  object-fit: contain;
+  background: white;
+  padding: 5px;
+  border-radius:8px; 
+  background:#eee;
+  transition: transform 0.4s ease;
+  cursor: zoom-in;
+}
+
+/* PAG TUMAPAT YUNG MOUSE, LALAKI SYA */
+.part img:hover {
+  transform: scale(2.5);
+  z-index: 10;
+  position: relative;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  border: 2px solid #007bff;
+.part:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+.part {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+}
+.part-info { flex:1; }
+.part-info h3 { font-size:16px; }
+.part-info p { font-size:13px; color:#666; margin:3px 0; }
+.part-price { font-weight:bold; font-size:16px; text-align:right; }
+.part-price span { display:block; font-size:12px; color:#888; font-weight:normal; }
+.details { display:none; background:#f8f9ff; padding:12px; border-radius:8px; margin-top:10px; font-size:13px; line-height:1.6; }
+.details.show { display:block; }
+.compat { background:#d4edda; color:#155724; padding:15px; border-radius:10px; margin-top:15px; font-weight:bold; text-align:center; }
+.footer { text-align:center; color:#888; font-size:12px; margin-top:20px; }
+.badge { background:#ffcc00; padding:3px 8px; border-radius:10px; font-size:11px; }
+
+.zoom-box {
+  display: none;
+  position: fixed;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  width: 400px;
+  height: 400px;
+  border: 3px solid #007bff;
+  border-radius: 10px;
+  background: white;
+  background-repeat: no-repeat;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  z-index: 999;
+  pointer-events: none;
+}
+
+.part img {
+  cursor: zoom-in;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<h1>🖥️ Intel and AMD Computer Quotation PC BUILD </h1>
+<p> Budget: ₱35,000 Each | Complete Build</p>
+<p> By:Hernandez</p>
+</header>
+
+<div class="tabs">
+<button id="btnIntel" class="active" onclick="showBuild('intel')">INTEL BUILD</button>
+<button id="btnAmd" onclick="showBuild('amd')">AMD BUILD</button>
+</div>
+
+<!-- INTEL BUILD -->
+<div id="intel" class="container">
+<div class="build-title">
+<div><h2>Intel Build - For School / Gaming</h2><small>✅ All Parts Compatible • Excess Budget For snacks: ₱2,914</small></div>
+<div class="total">₱32,086 <br><small style="font-size:13px;">/ ₱35,000 Budget</small></div>
+</div>
+
+<div id="intelParts"></div>
+<div class="compat">✅ COMPATIBILITY CHECK: No Issues Found - LGA 1700 Socket , DDR4 , 550W !</div>
+</div>
+
+<!-- AMD BUILD -->
+<div id="amd" class="container" style="display:none;">
+<div class="build-title">
+<div><h2>AMD Build - For School / Gaming</h2><small>✅ All Parts Compatible • Excess Budget For snacks: ₱1,919  and for Computer Table</small></div>
+<div class="total">₱33,081 <br><small style="font-size:13px;">/ ₱35,000 Budget</small></div>
+</div>
+<div id="amdParts"></div>
+<div class="compat">✅ COMPATIBILITY CHECK: No Issues Found -</div>
+</div>
+
+<div class="footer">Prices from PC Express, PC Worth, Shopee, Lazada,- Checked Nov 27, 2026 | Prices may vary</div>
+
+<script>
+const intelParts = [
+{cat:"CPU", name:"Intel Core i3-12100F", img:"intelCPU.jpg", price:"₱4,950", store:"PC Express / UniPC", detail:"<b>Cores:</b> 4 Cores / 8 Threads<br><b>Speed:</b> 3.3GHz up to 4.3GHz<br><b>Socket:</b> LGA 1700<br><b>Power:</b> 58W - 89W<br><b>Cooler:</b> Stock Included<br><b>Note:</b> No graphics, For LGA 1700 board.<br><br><a href='https://www.intel.com/content/www/us/en/products/sku/132223/intel-core-i312100f-processor-12m-cache-up-to-4-30-ghz/specifications.html' target='_blank' rel='noopener' style='display:inline-block; background:#007bff; color:white; padding:8px 15px; border-radius:5px; text-decoration:none;'>Click Here for More Specifications </a>"},
+{cat:"Motherboard", name:"Gigabyte H610M H DDR4", img:"intelmobo.jpg", price:"₱3,850", store:"UniPC", detail:"<b>Socket:</b> LGA 1700<br><b>RAM:</b> DDR4 up to 3200MHz, 2 Slots<br><b>Form Factor:</b> mATX<br><b>Storage:</b> 1x M.2 NVMe + 4x SATA<br><b>Note:</b> for i3-12100F,  DDR4 RAM.<br><br><a href='https://www.gigabyte.com/Motherboard/H610M-H-DDR4-rev-10' target='_blank' rel='noopener' style='display:inline-block; background:#007bff; color:white; padding:8px 15px; border-radius:5px; text-decoration:none;'>Click Here for More Specifications </a>"},
+{cat:"Memory", name:"VENGEANCE® LPX 16GB (2 x 8GB) DDR4 DRAM 3200MHz C16 Memory Kit - Black", img:"intelram.jpg", price:"₱3,299", store:"PC Worth", detail:"<b>Type:</b> DDR4<br><b>Speed:</b> 3200MHz<br><b>Config:</b> 2x8GB Dual Channel<br><b>Note:</b>VENGEANCE LPX memory is designed for high-performance overclocking. The heatspreader is made of pure aluminum for faster heat dissipation, and the eight-layer PCB helps manage heat and provides superior overclocking headroom.<br><br><a href='https://www.corsair.com/us/en/p/memory/cmk16gx4m2b3200c16/vengeancea-lpx-16gb-2-x-8gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk16gx4m2b3200c16#tab-techspecs' target='_blank' rel='noopener' style='display:inline-block; background:#007bff; color:white; padding:8px 15px; border-radius:5px; text-decoration:none;'>Click Here for More Specifications </a>"},
+{cat:"Storage", name:"VisionTek 512GB DLX3 2280 M.2 PCIe 3.0 x4 SSD (NVMe)", img:"intelssdm.2.jpg", price:"₱2,899", store:"Shopee / Lazada", detail:"<b>Interface:</b> M.2 NVMe PCIe<br><b>Speed:</b> Up to 3500 MB/s Read<br><b>Note:</b>Employing M.2 NVMe SSDs in a compatible system enables faster boot times, quicker application load times, lower power consumption, and enhanced reliability.<br><br><a href='https://visiontek.com/products/visiontek-ssd-512gb-dlx3-m-2-nvme-pcie-3-0-x4-up-to-3300mb-s-read-copy' target='_blank' rel='noopener' style='display:inline-block; background:#007bff; color:white; padding:8px 15px; border-radius:5px; text-decoration:none;'>Click Here for More Specifications </a>"},
+{cat:"Video Card", name:"GeForce® GTX 1650 D6 OC 4G ", img:"intelgpu.jpg", price:"₱8,200", store:"PC Byte", detail:"<b>VRAM:</b> 4GB GDDR6<br><b>Power:</b> 75W, No extra power pin<br><b>Length:</b> 229mm <br><b>Note:</b> Can run 1080p Gaming, for  550W PSU.<br><br><a href='https://www.gigabyte.com/Graphics-Card/GV-N1656OC-4GL' target='_blank' rel='noopener' style='display:inline-block; background:#007bff; color:white; padding:8px 15px; border-radius:5px; text-decoration:none;'>Click Here for More Specifications </a>"},
+{cat:"Power Supply", name:"CX Series™ CX550 550 Watt 80 PLUS Bronze ATX Power Supply", img:"intelpsu.jpg", price:"₱2,495", store:"PC Express", detail:"<b>Wattage:</b> 550W<br><b>Efficiency:</b> 80+ Bronze<br><b>Note:</b> Total build  ~250W,.<br><br><a href='https://www.corsair.com/ww/en/p/psu/cp-9020277-na/cx-series-cx550-550-watt-80-plus-bronze-atx-power-supply-cp-9020277-na' target='_blank' rel='noopener' style='display:inline-block; background:#007bff; color:white; padding:8px 15px; border-radius:5px; text-decoration:none;'>Click Here for More Specifications </a>"},
+{cat:"Case", name:"Micro ATX Case, MATX PC Case with 3 X 120mm 3-Pin ARGB Fan Pre-Installed, Panoramic View Tempered Glass Front & Side Panel, Black", img:"intelcase.jpg", price:"₱1,495", store:"Shopee", detail:"<b>Form Factor:</b> mATX / Mini Tower<br><b>Max GPU Length:</b> 320mm<br><b>Note:</b> This case for H610M at GTX 1650.<br><br><a href='https://www.newegg.com/gperhuan-micro-atx-mini-itx-cases/p/2AM-05K5-00033' target='_blank' rel='noopener' style='display:inline-block; background:#007bff; color:white; padding:8px 15px; border-radius:5px; text-decoration:none;'>Click Here for More Specifications </a>"},
+{cat:"Monitor", name:"22 Inch Essential Monitor T35FFHD 75Hz IPS  Game Mode", img:"intelmonitor.jpg", price:"₱3,999", store:"PC Express", detail:"<b>Size:</b> 22 Inch<br><b>Refresh Rate:</b> 75Hz<br><b>Port:</b> HDMI / VGA<br><b>Note:</b> IPS panel<br><br><a href='https://samsungservicenepal.com/us/monitors/flat/22-led-monitor-with-borderless-design-sku-lf22t350fhnxza/' target='_blank' rel='noopener' style='display:inline-block; background:#007bff; color:white; padding:8px 15px; border-radius:5px; text-decoration:none;'>Click Here for More Specifications </a>"},
+{cat:"Peripherals", name:"Azza Keyboard and Mouse Combo", img:"intelkbm.jpg", price:"₱899", store:"Shopee", detail:"<b>Includes:</b> Keyboard + Mouse<br><b>Connection:</b> USB Wired.<br><br><a href='https://www.newegg.com/p/N82E16823207003' target='_blank' rel='noopener' style='display:inline-block; background:#007bff; color:white; padding:8px 15px; border-radius:5px; text-decoration:none;'>Click Here for More Specifications </a>"},
+];
+
+const amdParts = [
+{cat:"CPU", name:"AMD Ryzen 5 5500 6-Core, 12-Thread Unlocked Desktop Processor with Wraith Stealth Cooler", img:"amdcpu.jpg", price:"₱5,595", store:"PC Worth", detail:"<b>Cores:</b> 6 Cores / 12 Threads<br><b>Speed:</b> 3.6GHz up to 4.2GHz<br><b>Socket:</b> AM4<br><b>Power:</b> 65W<br><b>Cooler:</b> Wraith Stealth Included<br><b>Note:</b> More cores than Intel i3, much better multitask.<br><br><a href='https://www.gigabyte.com/Motherboard/H610M-H-DDR4-rev-10' target='_blank' rel='noopener' style='display:inline-block; background:#007bff; color:white; padding:8px 15px; border-radius:5px; text-decoration:none;'>Click Here for More Specifications </a>"},
+{cat:"Motherboard", name:"AMD A520 Ultra Durable Motherboard with GbE LAN with Bandwidth Management, PCIe 3.0 x4 M.2, Smart Fan 5, Anti-Sulfur Resistors Design", img:"amdmobo.jpg", price:"₱3,200", store:"PC Worth", detail:"<b>Socket:</b> AM4<br><b>RAM:</b> DDR4 up to 3200MHz<br-><b>Form Factor:</b> mATX<br><b>Note:</b> Fit in Ryzen 5 5500.<br><br><a href='https://www.gigabyte.com/Motherboard/H610M-H-DDR4-rev-10' target='_blank' rel='noopener' style='display:inline-block; background:#007bff; color:white; padding:8px 15px; border-radius:5px; text-decoration:none;'>Click Here for More Specifications </a>"},
+{cat:"Memory", name:"AORUS RGB Memory 16GB (2x8GB) 3200MHz ", img:"amdram.jpg", price:"₱3,299", store:"PC Worth", detail:"<b>Type:</b> DDR4 3200MHz Dual Channel.<br><br><a href='https://www.gigabyte.com/Motherboard/H610M-H-DDR4-rev-10' target='_blank' rel='noopener' style='display:inline-block; background:#007bff; color:white; padding:8px 15px; border-radius:5px; text-decoration:none;'>Click Here for More Specifications </a>"},
+{cat:"Storage", name:"KC3000 PCIe 4.0 NVMe M.2 SSD", img:"amdssd.jpg", price:"₱2,899", store:"Shopee / Lazada", detail:"<b>Interface:</b> M.2 NVMe PCIe, 3500 MB/s, 7,000MB/s Read, 7,000MB/s Write.<br><br><a href='https://www.gigabyte.com/Motherboard/H610M-H-DDR4-rev-10' target='_blank' rel='noopener' style='display:inline-block; background:#007bff; color:white; padding:8px 15px; border-radius:5px; text-decoration:none;'>Click Here for More Specifications </a>"},
+{cat:"Video Card", name:"AMD Radeon Pro WX 8200", img:"amdgpu.jpg", price:"₱8,200", store:"PC Byte", detail:"<b>VRAM:</b> 4GB GDDR6, 75W, Kasya sa Case.<br><br><a href='https://www.techpowerup.com/gpu-specs/radeon-pro-wx-8200.c3303' target='_blank' rel='noopener' style='display:inline-block; background:#007bff; color:white; padding:8px 15px; border-radius:5px; text-decoration:none;'>Click Here for More Specifications </a>"},
+{cat:"Power Supply", name:"CX Series™ CX550 550 Watt 80 PLUS Bronze ATX Power Supply", img:"intelpsu.jpg", price:"₱2,495", store:"PC Express", detail:"<b>Wattage:</b> 550W<br><b>Efficiency:</b> 80+ Bronze<br><b>Note:</b> Total build  ~250W,.<br><br><a href='https://www.corsair.com/ww/en/p/psu/cp-9020277-na/cx-series-cx550-550-watt-80-plus-bronze-atx-power-supply-cp-9020277-na' target='_blank' rel='noopener' style='display:inline-block; background:#007bff; color:white; padding:8px 15px; border-radius:5px; text-decoration:none;'>Click Here for More Specifications </a>"},
+{cat:"Case", name:"mATX Case + 2 Fans", img:"amdcase", price:"₱1,495", store:"Shopee Lazada", detail:"<b>Form Factor:</b> mATX, Max GPU 320mm.<br><br><a href='https://www.lazada.com.ph/products/pdp-i4360886564-s132980006199.html?c=&channelLpJumpArgs=&clickTrackInfo=query%253Amatx%252Bpc%252Bcase%252Bwith%252Bfans%253Bnid%253A4360886564%253Bsrc%253ALazadaMainSrp%253Brn%253A909a2eb98a18cfc5829cb3bb5928f74f%253Bregion%253Aph%253Bsku%253A4360886564_PH%253Bprice%253A779%253Bclient%253Adesktop%253Bsupplier_id%253A500182257014%253Bsession_id%253A%253Bbiz_source%253Ah5_internal%253Bslot%253A0%253Butlog_bucket_id%253A470687%253Basc_category_id%253A5152%253Bitem_id%253A4360886564%253Bsku_id%253A132980006199%253Bshop_id%253A2527871%253BtemplateInfo%253A107881_A3_C_E%2523&freeshipping=1&fs_ab=2&fuse_fs=&lang=en&location=Metro%20Manila~Manila&price=779&priceCompare=skuId%3A132980006199%3Bsource%3Alazada-search-voucher%3Bsn%3A909a2eb98a18cfc5829cb3bb5928f74f%3BoriginPrice%3A77900%3BdisplayPrice%3A77900%3BisGray%3Afalse%3BsinglePromotionId%3A900001813289964%3BsingleToolCode%3ApromPrice%3BvoucherPricePlugin%3A0%3Btimestamp%3A1795920192985&ratingscore=4.824527387300049&request_id=909a2eb98a18cfc5829cb3bb5928f74f&review=2063&sale=5152&search=1&source=search&spm=a2o4l.searchlist.list.0&stock=1' target='_blank' rel='noopener' style='display:inline-block; background:#007bff; color:white; padding:8px 15px; border-radius:5px; text-decoration:none;'>Click Here for More Specifications </a>"},
+{cat:"Monitor", name:"22\" 75Hz IPS Monitor", img:"amdmonitor", price:"₱3,999", store:"PC Express", detail:"<b>Size:</b> 22 Inch, 75Hz, HDMI.<br><br><a href='https://www.gigabyte.com/Motherboard/H610M-H-DDR4-rev-10' target='_blank' rel='noopener' style='display:inline-block; background:#007bff; color:white; padding:8px 15px; border-radius:5px; text-decoration:none;'>Click Here for More Specifications </a>"},
+{cat:"Peripherals", name:"KB+Mouse A4tech KK-3330", img:"amdkbm.jpg", price:"₱899", store:"Shopee", detail:"<b>Includes:</b> Keyboard + Mouse USB.<br><br><a href='https://computech-stores.com/all-categories/mouse-keyboard-usb-wireless-bluetooth/kbmouse-a4tech-kk-3330-gu1qx' target='_blank' rel='noopener' style='display:inline-block; background:#007bff; color:white; padding:8px 15px; border-radius:5px; text-decoration:none;'>Click Here for More Specifications </a>"},
+];
+
+function render(parts, containerId){
+  let html = "";
+  parts.forEach((p,i)=>{
+    html += `<div class="part" onclick="toggleDetail(this)">
+      <img src="${p.img}">
+      <div class="part-info"><h3>${p.cat}: ${p.name}</h3><p>Store: ${p.store} | Click to see details ⬇️</p><div class="details">${p.detail}</div></div>
+      <div class="part-price">${p.price}<span>${p.store}</span></div>
+    </div>`;
+  });
+  document.getElementById(containerId).innerHTML = html;
+}
+function toggleDetail(el){ el.querySelector('.details').classList.toggle('show'); }
+function showBuild(which){
+  document.getElementById('intel').style.display = which==='intel' ? 'block' : 'none';
+  document.getElementById('amd').style.display = which==='amd' ? 'block' : 'none';
+  document.getElementById('btnIntel').classList.toggle('active', which==='intel');
+  document.getElementById('btnAmd').classList.toggle('active', which==='amd');
+}
+render(intelParts, 'intelParts');
+render(amdParts, 'amdParts');
+function showBuild(which){
+  document.getElementById('intel').style.display = which==='intel' ? 'block' : 'none';
+  document.getElementById('amd').style.display = which==='amd' ? 'block' : 'none';
+  document.getElementById('btnIntel').classList.toggle('active', which==='intel');
+  document.getElementById('btnAmd').classList.toggle('active', which==='amd');
+
+  // PALIT BACKGROUND PAG NAGPALIT NG BUILD
+  if(which === 'intel'){
+    document.body.style.backgroundImage = "url('intelback.jpg')";
+  } else {
+    document.body.style.backgroundImage = "url('amdback.jpg')";
+  }
+}
+</script>
+<div id="zoomBox" class="zoom-box"></div>
+
+<script>
+// AMAZON ZOOM EFFECT
+const zoomBox = document.getElementById('zoomBox');
+
+document.addEventListener('mouseover', function(e){
+  if(e.target.tagName === 'IMG' && e.target.closest('.part')){
+    zoomBox.style.display = 'block';
+    zoomBox.style.backgroundImage = `url(${e.target.src})`;
+    zoomBox.style.backgroundSize = '800px 800px'; // GAANO KALAKI YUNG ZOOM
+  }
+});
+
+document.addEventListener('mousemove', function(e){
+  if(e.target.tagName === 'IMG' && e.target.closest('.part')){
+    // KUNIN KUNG NASAAN YUNG MOUSE SA LOOB NG PIC
+    const rect = e.target.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    // DITO GAGALAW YUNG ZOOM
+    zoomBox.style.backgroundPosition = `${x}% ${y}%`;
+  }
+});
+
+document.addEventListener('mouseout', function(e){
+  if(e.target.tagName === 'IMG' && e.target.closest('.part')){
+    zoomBox.style.display = 'none';
+  }
+});
+</script>
+</body>
+</html>
